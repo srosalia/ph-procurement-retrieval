@@ -1,0 +1,1258 @@
+{
+  "eval_file": "development.jsonl",
+  "indexed_pages": 59,
+  "top_k": 3,
+  "environment": {
+    "python": "3.11.2",
+    "pypdf": "6.21.4",
+    "numpy": "2.1.3",
+    "onnxruntime": "1.31.1",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "2.4.0"
+  },
+  "config": {
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75,
+      "tokenizer": "[a-z0-9]+"
+    },
+    "vector": {
+      "model_id": "BAAI/bge-small-en-v1.5",
+      "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "model_sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+      "tokenizer_sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "query_prefix": "Represent this sentence for searching relevant passages: ",
+      "pooling": "cls",
+      "normalization": "l2",
+      "similarity": "cosine (dot product on L2-normalized vectors)",
+      "max_seq_length": 512,
+      "max_content_tokens": 510,
+      "chunk_stride": 384,
+      "page_aggregation": "max",
+      "indexed_chunks": 72,
+      "split_pages_count": 7
+    },
+    "hybrid": {
+      "method": "rrf",
+      "rrf_k": 60,
+      "weights": {
+        "bm25": 1.0,
+        "vector": 1.0
+      },
+      "rank_base": 1
+    }
+  },
+  "methods": {
+    "bm25": {
+      "method": "bm25",
+      "eval_file": "development.jsonl",
+      "indexed_pages": 59,
+      "top_k": 3,
+      "answerable_total": 10,
+      "Hit@3": "9/10",
+      "AllAnnotated@3": "7/10",
+      "Sufficient@3": "9/10",
+      "unanswerable_total": 2,
+      "per_case": [
+        {
+          "id": "dev-01",
+          "question": "What is the Approved Budget for the Contract (ABC) and funding source for BAC-GDS-2025-004-EPA under Section I (Invitation to Bid), paragraph 1?",
+          "question_type": "exact_lookup",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_pbd_2025_004",
+                9
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 13,
+              "score": 26.398052
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 9,
+              "score": 21.62828
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 17,
+              "score": 20.476418
+            }
+          ]
+        },
+        {
+          "id": "dev-02",
+          "question": "Under Section III (Bid Data Sheet), ITB Clause 14.1 of BAC-GDS-2025-004-EPA, what are the minimum peso amounts for bid security in cash or cashier's check versus a surety bond?",
+          "question_type": "exact_lookup",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_pbd_2025_004",
+                21
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 21,
+              "score": 47.071043
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 26.862886
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 15,
+              "score": 18.792923
+            }
+          ]
+        },
+        {
+          "id": "dev-03",
+          "question": "For BAC-GDS-2025-002-EPA (Catering Services for Trainings), what did Supplemental/Bid Bulletin No. 1 dated 23 October 2024 change the bid submission deadline from and to?",
+          "question_type": "exact_lookup",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_sbb1_2025_002",
+                1
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 51.573303
+            },
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 37.821894
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 36.174484
+            }
+          ]
+        },
+        {
+          "id": "dev-04",
+          "question": "How much does a supplier have to pay to obtain the bidding package for the skilled workers project, and is online payment available?",
+          "question_type": "natural_language",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_pbd_2025_004",
+                9
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 9,
+              "score": 17.304565
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 44,
+              "score": 13.875045
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 12.630129
+            }
+          ]
+        },
+        {
+          "id": "dev-05",
+          "question": "Which building systems are outside the contractor's preventive maintenance scope for the GPPB-TSO facility?",
+          "question_type": "natural_language",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_pbd_2025_004",
+                42
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 39,
+              "score": 22.295412
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 41,
+              "score": 20.139776
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 42,
+              "score": 19.824212
+            }
+          ]
+        },
+        {
+          "id": "dev-06",
+          "question": "What minimum score does the contractor need to pass the mid-term evaluation, and which two factors carry the largest weight?",
+          "question_type": "natural_language",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_pbd_2025_004",
+                45
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 45,
+              "score": 14.929008
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 26,
+              "score": 13.19616
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 13,
+              "score": 9.075797
+            }
+          ]
+        },
+        {
+          "id": "dev-07",
+          "question": "Can the winning supplier farm out part of the skilled workers contract to a subcontractor?",
+          "question_type": "natural_language",
+          "answerable": true,
+          "hit": false,
+          "all_annotated": false,
+          "sufficient": false,
+          "satisfied_sets": [],
+          "top_k": [
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 2,
+              "score": 9.009941
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 8.940802
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 9,
+              "score": 8.429683
+            }
+          ]
+        },
+        {
+          "id": "dev-08",
+          "question": "How was the Pre-Bid Conference schedule for BAC-GDS-2025-004-EPA changed from the original Invitation to Bid, and what triggered the change?",
+          "question_type": "multi_passage",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_sbb1_2025_004",
+                1
+              ]
+            ],
+            [
+              [
+                "gppb_sbb2_2025_004",
+                1
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 9,
+              "score": 22.412819
+            },
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 22.224956
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 21.152088
+            }
+          ]
+        },
+        {
+          "id": "dev-09",
+          "question": "What was the original bid submission deadline for BAC-GDS-2025-004-EPA, and what final deadline superseded it after all issued bid bulletins?",
+          "question_type": "multi_passage",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": false,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_sbb1_2025_004",
+                1
+              ],
+              [
+                "gppb_sbb2_2025_004",
+                1
+              ]
+            ],
+            [
+              [
+                "gppb_sbb2_2025_004",
+                1
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 22.335313
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 19.980566
+            },
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 19.848686
+            }
+          ]
+        },
+        {
+          "id": "dev-10",
+          "question": "How did Supplemental/Bid Bulletin No. 2 amend the similar-contract requirement in Section III (Bid Data Sheet) ITB Clause 5.3(a) for BAC-GDS-2025-004-EPA?",
+          "question_type": "multi_passage",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": false,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_sbb2_2025_004",
+                1
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 37.963226
+            },
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 25.724085
+            },
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 23.348722
+            }
+          ]
+        }
+      ],
+      "unanswerable_top_k": [
+        {
+          "id": "dev-11",
+          "question": "Who won the contract for BAC-GDS-2025-004-EPA (Outsourcing of Skilled Workers), and what was the final awarded contract price?",
+          "question_type": "unanswerable",
+          "answerable": false,
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 1,
+              "score": 26.648606
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 9,
+              "score": 18.688831
+            },
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 18.611598
+            }
+          ]
+        },
+        {
+          "id": "dev-12",
+          "question": "What is the Approved Budget for the Contract (ABC) for BAC-GDS-2025-002-EPA (Catering Services for Trainings)?",
+          "question_type": "unanswerable",
+          "answerable": false,
+          "top_k": [
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 26.246368
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 5,
+              "score": 14.830554
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 9,
+              "score": 14.825162
+            }
+          ]
+        }
+      ]
+    },
+    "vector": {
+      "method": "vector",
+      "eval_file": "development.jsonl",
+      "indexed_pages": 59,
+      "top_k": 3,
+      "answerable_total": 10,
+      "Hit@3": "8/10",
+      "AllAnnotated@3": "5/10",
+      "Sufficient@3": "8/10",
+      "unanswerable_total": 2,
+      "per_case": [
+        {
+          "id": "dev-01",
+          "question": "What is the Approved Budget for the Contract (ABC) and funding source for BAC-GDS-2025-004-EPA under Section I (Invitation to Bid), paragraph 1?",
+          "question_type": "exact_lookup",
+          "answerable": true,
+          "hit": false,
+          "all_annotated": false,
+          "sufficient": false,
+          "satisfied_sets": [],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 10,
+              "score": 0.757632
+            },
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 0.733643
+            },
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 0.728293
+            }
+          ]
+        },
+        {
+          "id": "dev-02",
+          "question": "Under Section III (Bid Data Sheet), ITB Clause 14.1 of BAC-GDS-2025-004-EPA, what are the minimum peso amounts for bid security in cash or cashier's check versus a surety bond?",
+          "question_type": "exact_lookup",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_pbd_2025_004",
+                21
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 21,
+              "score": 0.798938
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 18,
+              "score": 0.747333
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 17,
+              "score": 0.712765
+            }
+          ]
+        },
+        {
+          "id": "dev-03",
+          "question": "For BAC-GDS-2025-002-EPA (Catering Services for Trainings), what did Supplemental/Bid Bulletin No. 1 dated 23 October 2024 change the bid submission deadline from and to?",
+          "question_type": "exact_lookup",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_sbb1_2025_002",
+                1
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 0.855159
+            },
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 0.820062
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 0.797158
+            }
+          ]
+        },
+        {
+          "id": "dev-04",
+          "question": "How much does a supplier have to pay to obtain the bidding package for the skilled workers project, and is online payment available?",
+          "question_type": "natural_language",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_pbd_2025_004",
+                9
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 9,
+              "score": 0.724905
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 13,
+              "score": 0.689713
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 0.661165
+            }
+          ]
+        },
+        {
+          "id": "dev-05",
+          "question": "Which building systems are outside the contractor's preventive maintenance scope for the GPPB-TSO facility?",
+          "question_type": "natural_language",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_pbd_2025_004",
+                42
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 42,
+              "score": 0.751515
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 43,
+              "score": 0.716088
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 45,
+              "score": 0.697293
+            }
+          ]
+        },
+        {
+          "id": "dev-06",
+          "question": "What minimum score does the contractor need to pass the mid-term evaluation, and which two factors carry the largest weight?",
+          "question_type": "natural_language",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_pbd_2025_004",
+                45
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 45,
+              "score": 0.690898
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 44,
+              "score": 0.662195
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 2,
+              "score": 0.647004
+            }
+          ]
+        },
+        {
+          "id": "dev-07",
+          "question": "Can the winning supplier farm out part of the skilled workers contract to a subcontractor?",
+          "question_type": "natural_language",
+          "answerable": true,
+          "hit": false,
+          "all_annotated": false,
+          "sufficient": false,
+          "satisfied_sets": [],
+          "top_k": [
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 2,
+              "score": 0.642555
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 9,
+              "score": 0.63635
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 23,
+              "score": 0.615312
+            }
+          ]
+        },
+        {
+          "id": "dev-08",
+          "question": "How was the Pre-Bid Conference schedule for BAC-GDS-2025-004-EPA changed from the original Invitation to Bid, and what triggered the change?",
+          "question_type": "multi_passage",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": false,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_sbb1_2025_004",
+                1
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 0.732385
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 9,
+              "score": 0.717469
+            },
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 0.705005
+            }
+          ]
+        },
+        {
+          "id": "dev-09",
+          "question": "What was the original bid submission deadline for BAC-GDS-2025-004-EPA, and what final deadline superseded it after all issued bid bulletins?",
+          "question_type": "multi_passage",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": false,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_sbb1_2025_004",
+                1
+              ],
+              [
+                "gppb_sbb2_2025_004",
+                1
+              ]
+            ],
+            [
+              [
+                "gppb_sbb2_2025_004",
+                1
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 0.758888
+            },
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 0.754795
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 0.741143
+            }
+          ]
+        },
+        {
+          "id": "dev-10",
+          "question": "How did Supplemental/Bid Bulletin No. 2 amend the similar-contract requirement in Section III (Bid Data Sheet) ITB Clause 5.3(a) for BAC-GDS-2025-004-EPA?",
+          "question_type": "multi_passage",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": false,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_sbb2_2025_004",
+                1
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 0.786515
+            },
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 0.737347
+            },
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 0.735251
+            }
+          ]
+        }
+      ],
+      "unanswerable_top_k": [
+        {
+          "id": "dev-11",
+          "question": "Who won the contract for BAC-GDS-2025-004-EPA (Outsourcing of Skilled Workers), and what was the final awarded contract price?",
+          "question_type": "unanswerable",
+          "answerable": false,
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 1,
+              "score": 0.771563
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 0.708887
+            },
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 0.696041
+            }
+          ]
+        },
+        {
+          "id": "dev-12",
+          "question": "What is the Approved Budget for the Contract (ABC) for BAC-GDS-2025-002-EPA (Catering Services for Trainings)?",
+          "question_type": "unanswerable",
+          "answerable": false,
+          "top_k": [
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 0.709027
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 0.682605
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 1,
+              "score": 0.678121
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "method": "hybrid",
+      "eval_file": "development.jsonl",
+      "indexed_pages": 59,
+      "top_k": 3,
+      "answerable_total": 10,
+      "Hit@3": "9/10",
+      "AllAnnotated@3": "6/10",
+      "Sufficient@3": "9/10",
+      "unanswerable_total": 2,
+      "per_case": [
+        {
+          "id": "dev-01",
+          "question": "What is the Approved Budget for the Contract (ABC) and funding source for BAC-GDS-2025-004-EPA under Section I (Invitation to Bid), paragraph 1?",
+          "question_type": "exact_lookup",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_pbd_2025_004",
+                9
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 9,
+              "score": 0.031754
+            },
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 0.031514
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 13,
+              "score": 0.031319
+            }
+          ]
+        },
+        {
+          "id": "dev-02",
+          "question": "Under Section III (Bid Data Sheet), ITB Clause 14.1 of BAC-GDS-2025-004-EPA, what are the minimum peso amounts for bid security in cash or cashier's check versus a surety bond?",
+          "question_type": "exact_lookup",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_pbd_2025_004",
+                21
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 21,
+              "score": 0.032787
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 15,
+              "score": 0.031258
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 18,
+              "score": 0.030622
+            }
+          ]
+        },
+        {
+          "id": "dev-03",
+          "question": "For BAC-GDS-2025-002-EPA (Catering Services for Trainings), what did Supplemental/Bid Bulletin No. 1 dated 23 October 2024 change the bid submission deadline from and to?",
+          "question_type": "exact_lookup",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_sbb1_2025_002",
+                1
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 0.032787
+            },
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 0.032258
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 0.031746
+            }
+          ]
+        },
+        {
+          "id": "dev-04",
+          "question": "How much does a supplier have to pay to obtain the bidding package for the skilled workers project, and is online payment available?",
+          "question_type": "natural_language",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_pbd_2025_004",
+                9
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 9,
+              "score": 0.032787
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 0.031746
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 13,
+              "score": 0.031281
+            }
+          ]
+        },
+        {
+          "id": "dev-05",
+          "question": "Which building systems are outside the contractor's preventive maintenance scope for the GPPB-TSO facility?",
+          "question_type": "natural_language",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_pbd_2025_004",
+                42
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 42,
+              "score": 0.032266
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 39,
+              "score": 0.031778
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 41,
+              "score": 0.031754
+            }
+          ]
+        },
+        {
+          "id": "dev-06",
+          "question": "What minimum score does the contractor need to pass the mid-term evaluation, and which two factors carry the largest weight?",
+          "question_type": "natural_language",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": true,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_pbd_2025_004",
+                45
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 45,
+              "score": 0.032787
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 44,
+              "score": 0.030622
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 18,
+              "score": 0.03055
+            }
+          ]
+        },
+        {
+          "id": "dev-07",
+          "question": "Can the winning supplier farm out part of the skilled workers contract to a subcontractor?",
+          "question_type": "natural_language",
+          "answerable": true,
+          "hit": false,
+          "all_annotated": false,
+          "sufficient": false,
+          "satisfied_sets": [],
+          "top_k": [
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 2,
+              "score": 0.032787
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 9,
+              "score": 0.032002
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 23,
+              "score": 0.030159
+            }
+          ]
+        },
+        {
+          "id": "dev-08",
+          "question": "How was the Pre-Bid Conference schedule for BAC-GDS-2025-004-EPA changed from the original Invitation to Bid, and what triggered the change?",
+          "question_type": "multi_passage",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": false,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_sbb1_2025_004",
+                1
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 9,
+              "score": 0.032522
+            },
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 0.032522
+            },
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 0.031025
+            }
+          ]
+        },
+        {
+          "id": "dev-09",
+          "question": "What was the original bid submission deadline for BAC-GDS-2025-004-EPA, and what final deadline superseded it after all issued bid bulletins?",
+          "question_type": "multi_passage",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": false,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_sbb1_2025_004",
+                1
+              ],
+              [
+                "gppb_sbb2_2025_004",
+                1
+              ]
+            ],
+            [
+              [
+                "gppb_sbb2_2025_004",
+                1
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 0.032787
+            },
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 0.032002
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 0.032002
+            }
+          ]
+        },
+        {
+          "id": "dev-10",
+          "question": "How did Supplemental/Bid Bulletin No. 2 amend the similar-contract requirement in Section III (Bid Data Sheet) ITB Clause 5.3(a) for BAC-GDS-2025-004-EPA?",
+          "question_type": "multi_passage",
+          "answerable": true,
+          "hit": true,
+          "all_annotated": false,
+          "sufficient": true,
+          "satisfied_sets": [
+            [
+              [
+                "gppb_sbb2_2025_004",
+                1
+              ]
+            ]
+          ],
+          "top_k": [
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 0.032787
+            },
+            {
+              "source_id": "gppb_sbb1_2025_004",
+              "page": 1,
+              "score": 0.032258
+            },
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 0.031746
+            }
+          ]
+        }
+      ],
+      "unanswerable_top_k": [
+        {
+          "id": "dev-11",
+          "question": "Who won the contract for BAC-GDS-2025-004-EPA (Outsourcing of Skilled Workers), and what was the final awarded contract price?",
+          "question_type": "unanswerable",
+          "answerable": false,
+          "top_k": [
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 1,
+              "score": 0.032787
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 9,
+              "score": 0.031754
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 0.031754
+            }
+          ]
+        },
+        {
+          "id": "dev-12",
+          "question": "What is the Approved Budget for the Contract (ABC) for BAC-GDS-2025-002-EPA (Catering Services for Trainings)?",
+          "question_type": "unanswerable",
+          "answerable": false,
+          "top_k": [
+            {
+              "source_id": "gppb_sbb1_2025_002",
+              "page": 1,
+              "score": 0.032787
+            },
+            {
+              "source_id": "gppb_pbd_2025_004",
+              "page": 1,
+              "score": 0.031498
+            },
+            {
+              "source_id": "gppb_sbb2_2025_004",
+              "page": 1,
+              "score": 0.031054
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

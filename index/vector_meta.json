@@ -1,0 +1,549 @@
+{
+  "schema_version": 2,
+  "model_id": "BAAI/bge-small-en-v1.5",
+  "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "model_sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+  "tokenizer_sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+  "query_prefix": "Represent this sentence for searching relevant passages: ",
+  "pooling": "cls",
+  "normalization": "l2",
+  "similarity": "cosine (dot product on L2-normalized vectors)",
+  "max_seq_length": 512,
+  "max_content_tokens": 510,
+  "chunk_stride": 384,
+  "page_aggregation": "max",
+  "embedding_dim": 384,
+  "embeddings_checksum_spec": "sha256(dtype=<dtype.str>;shape=<shape>;order=C\\n + contiguous_row_major_bytes)",
+  "embeddings_sha256": "62fb4af605da6a7303f247321fd45487d1a59a29655ebe7b39ee3fee54092efb",
+  "corpus_provenance": {
+    "gppb_pbd_2025_004": {
+      "filename": "gppb_pbd_bac-gds-2025-004-epa.pdf",
+      "sha256": "13ff057ca437dc42b372d672cc30c58f674b7ce5dacbc66ee7b4621471c3b110",
+      "pages": 55
+    },
+    "gppb_sbb1_2025_004": {
+      "filename": "gppb_sbb1_2024-01.pdf",
+      "sha256": "2c8d0a92256558e1f28e796909e9434fd5eb657a58661dc35951777bcefe150f",
+      "pages": 1
+    },
+    "gppb_sbb2_2025_004": {
+      "filename": "gppb_sbb2_2024-02.pdf",
+      "sha256": "992b32eba794248f34eed687b7aa35e65bf936533b22df5157f8137179301766",
+      "pages": 2
+    },
+    "gppb_sbb1_2025_002": {
+      "filename": "gppb_sbb1_catering_2024-01.pdf",
+      "sha256": "9d2c6fb092a45b3b0449a94c992b506255f6073b6b4e56ff016813a4564c4699",
+      "pages": 1
+    }
+  },
+  "indexed_pages": 59,
+  "split_pages_count": 7,
+  "indexed_chunks": 72,
+  "chunk_meta": [
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 1,
+      "chunk_index": 0,
+      "token_count": 39,
+      "token_sha256": "e263f9f21524cb586a801d00c4ad895ee1bd18c47bffae737cd102c308e4266b"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 2,
+      "chunk_index": 0,
+      "token_count": 510,
+      "token_sha256": "a8b28f9b69bc748af001cf6d039b3b207c0f48fccaf95f122b757b4651550661"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 2,
+      "chunk_index": 1,
+      "token_count": 140,
+      "token_sha256": "25ab3c32d4face42defcb739b8100d55f99ed760f68689a517769808ef4001b4"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 3,
+      "chunk_index": 0,
+      "token_count": 152,
+      "token_sha256": "02cb0e86ec7c12a0191ecc3a6074e7c565c3da252437516c45df02f34d552c39"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 4,
+      "chunk_index": 0,
+      "token_count": 510,
+      "token_sha256": "08e8af68670e48064fca1a8b37c124f76f995fad9242c4a0676630aea9c93814"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 4,
+      "chunk_index": 1,
+      "token_count": 510,
+      "token_sha256": "f98630fc24be8ab78bbd99421845fba92a8f9fdaf42f344700af257c0268003b"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 4,
+      "chunk_index": 2,
+      "token_count": 510,
+      "token_sha256": "61aa0d652b379fd7a5c03818a870d0ba806f08832156a7d0f4266c4ff3cac7d0"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 4,
+      "chunk_index": 3,
+      "token_count": 510,
+      "token_sha256": "47f96375b0d1251066be3a04bdfb2a41fa34adda6a79a6f393d008cdcc5b2d9a"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 4,
+      "chunk_index": 4,
+      "token_count": 510,
+      "token_sha256": "0ff4ab1fcabf2f83762b6b5c4bf924e086803b53993d4c65ed5b3366e06812e9"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 4,
+      "chunk_index": 5,
+      "token_count": 510,
+      "token_sha256": "f2ae387b02fba676e55c4dda68ad4b3f22507bba1646530b8eecabc4063f8516"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 4,
+      "chunk_index": 6,
+      "token_count": 510,
+      "token_sha256": "43d413c66d49e9e4543feb5429329fc342437fed33fd47e3f35ab3ab8fd0535a"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 4,
+      "chunk_index": 7,
+      "token_count": 425,
+      "token_sha256": "0d671b57aeec8aed8ba82819fc9d39e82248572c65ae562597ffbc8fa7fadea8"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 5,
+      "chunk_index": 0,
+      "token_count": 453,
+      "token_sha256": "e4cdd592ffb56e6a5e3aa4bb1f1715c55f295ebe26e184acd9d59c8827769f79"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 6,
+      "chunk_index": 0,
+      "token_count": 510,
+      "token_sha256": "71db22fbed75d6b9aa28b0408ef83f1c93628f2544360c42dd041af51acf455c"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 6,
+      "chunk_index": 1,
+      "token_count": 142,
+      "token_sha256": "b34dfd55e515f4c4d2c46e6b49ec61f30fc9ead9c92f4a6c7afd06e5887d6ccc"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 7,
+      "chunk_index": 0,
+      "token_count": 264,
+      "token_sha256": "685745f946c9cb803318eeaca56905d9e65081e7801c37fd66917a615a820e61"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 8,
+      "chunk_index": 0,
+      "token_count": 7,
+      "token_sha256": "4ecd03feeed10c6e040f95f609b36b793d36e5d6c32cfa46ba184fd21800f966"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 9,
+      "chunk_index": 0,
+      "token_count": 510,
+      "token_sha256": "64a29443a81d841cd56097d23d01725fd19506c6e0994f9113fd2ccb0bafb299"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 9,
+      "chunk_index": 1,
+      "token_count": 261,
+      "token_sha256": "3a800d508aaa0f509a8aba4e75d2d365bd1a727f7bf77dc93b9ceb322f26a7ef"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 10,
+      "chunk_index": 0,
+      "token_count": 394,
+      "token_sha256": "4341e94cb8e20e4db211f10c92f271fae0e45667669006c2e32508d786827994"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 11,
+      "chunk_index": 0,
+      "token_count": 108,
+      "token_sha256": "0746420f5faee825a1f7d859fc315ab11a083b0b1d7db3eaa9c92ec1b1057f6b"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 12,
+      "chunk_index": 0,
+      "token_count": 8,
+      "token_sha256": "e248b7785a4e4a81b4f642b10272a91f2b9e0b7c18bb951d6afc1a39f0534049"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 13,
+      "chunk_index": 0,
+      "token_count": 432,
+      "token_sha256": "d0be6b3bb35f1b6320bf810ec562a2d930fc7e3d196c352c11c35b781ba7118c"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 14,
+      "chunk_index": 0,
+      "token_count": 423,
+      "token_sha256": "1749ceb875730f9c4eb3006708984797573e6b0bbed70ff09ecdf6055c09c468"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 15,
+      "chunk_index": 0,
+      "token_count": 457,
+      "token_sha256": "e4ea01cf91735d7b3011d6ae87759c43ef8d23ed04a1c19dcb74f3f37ff78f41"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 16,
+      "chunk_index": 0,
+      "token_count": 445,
+      "token_sha256": "f44972f2c08b02811c6bcebd53ecc3a845af8c92e73d7bb1fe69ef3332b5c126"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 17,
+      "chunk_index": 0,
+      "token_count": 441,
+      "token_sha256": "0c7b3a66d8f7f3b950df7c39acaf71cc5578f6f033c4be392e51f77d93863325"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 18,
+      "chunk_index": 0,
+      "token_count": 510,
+      "token_sha256": "d9b1052a9446d0d815aa4070364781a585b4fca0e2e807007199b9372fb3909e"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 18,
+      "chunk_index": 1,
+      "token_count": 153,
+      "token_sha256": "317e6d23136fef3b28a55c34f86221bc0c035e4336dc77a89c7b606d262ca99f"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 19,
+      "chunk_index": 0,
+      "token_count": 49,
+      "token_sha256": "6e1d58670b33f3c96253b1fcb4594f17d41b6a718ce3186b54325ce045790889"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 20,
+      "chunk_index": 0,
+      "token_count": 7,
+      "token_sha256": "40529ed173fb6f53dd9adc389575bd4dae2ba3efb55432735d41fe4f02b15fd9"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 21,
+      "chunk_index": 0,
+      "token_count": 204,
+      "token_sha256": "8a8e019c3ce0baf11152d9557fe0b5eb0730a0f007e51ca09f5e0f3c3308bc10"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 22,
+      "chunk_index": 0,
+      "token_count": 8,
+      "token_sha256": "4528536db0b8ef45cbd581b5a145fd108a6a37179229e470d286103918fb447a"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 23,
+      "chunk_index": 0,
+      "token_count": 501,
+      "token_sha256": "0e0ece81018ed2ecb765fc9c5c2e2cbcf0de18b925b27c769419bdf0e76cff8d"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 24,
+      "chunk_index": 0,
+      "token_count": 208,
+      "token_sha256": "6669e65b33722055b83a0244a4fd3ebe58a1409df43c1cb383beacdfdab53106"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 25,
+      "chunk_index": 0,
+      "token_count": 8,
+      "token_sha256": "5691d0abd70828281c58a75bbe0d39b11c9ee0ffe1b5141401bc36dc904a3693"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 26,
+      "chunk_index": 0,
+      "token_count": 396,
+      "token_sha256": "781676f81afba0899eff167331d2b6a48d2b085a8defefeeb0cc015c9230b8fc"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 27,
+      "chunk_index": 0,
+      "token_count": 415,
+      "token_sha256": "4fbdf78a0597c1b8927adbf868fb262ef9ebb200d729916f3cb7b9eee91898f9"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 28,
+      "chunk_index": 0,
+      "token_count": 377,
+      "token_sha256": "6c05f49c42a87d9f3d29b4e0aa826a8f33ed464b3568a07743497ac0f30aeaea"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 29,
+      "chunk_index": 0,
+      "token_count": 333,
+      "token_sha256": "57fc6bcdff14c8de9fc0971457af878041c1607bedfbdd1bb174203834af7b71"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 30,
+      "chunk_index": 0,
+      "token_count": 304,
+      "token_sha256": "5a201d45473f9ad44915bfaa4ff3957541bbe6ab52b5804ae8a1784e8f3f4bbf"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 31,
+      "chunk_index": 0,
+      "token_count": 88,
+      "token_sha256": "655bc5ba8a59b98d94bbafd8a5a4b3690637a02f56e0ba3e134e4dbf0d57cf8c"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 32,
+      "chunk_index": 0,
+      "token_count": 6,
+      "token_sha256": "2d4056bab2cb66ce6bffcee5eba9c9e82202f86de5c07c149e59be4824aedcc0"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 33,
+      "chunk_index": 0,
+      "token_count": 274,
+      "token_sha256": "0ab3ca4939265a0905b06c3341b1df9758b0356b81c517c84f426b2504ac636f"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 34,
+      "chunk_index": 0,
+      "token_count": 38,
+      "token_sha256": "8091d2f9421a2a0a2c8b9c88b3cebf61d0115794ccf58602afa6ac898cc4a6ad"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 35,
+      "chunk_index": 0,
+      "token_count": 11,
+      "token_sha256": "a19c50d0875c740aba34312cf3672d9bbd707bb415f630e9a4f6031ff9a54812"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 36,
+      "chunk_index": 0,
+      "token_count": 485,
+      "token_sha256": "08044f5b3dd0732b275e6ba143cd018ed2507c653180cdbaf47426fc405ae27c"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 37,
+      "chunk_index": 0,
+      "token_count": 128,
+      "token_sha256": "c8747672217f7bc26fc1d8bd87fcd2e708fb34153947beb3057b59ba96439198"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 38,
+      "chunk_index": 0,
+      "token_count": 362,
+      "token_sha256": "eec58d7af22cf2de595b30f92177771444379785638192d141361ba5e622148a"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 39,
+      "chunk_index": 0,
+      "token_count": 365,
+      "token_sha256": "a9ebe9b0232aecef111b67d6cdf4deb3785d162027ce7d70fd47633bd4b13d5c"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 40,
+      "chunk_index": 0,
+      "token_count": 354,
+      "token_sha256": "1b3e37a6f73317e502f77ef6bc8dd2d69b3a19ca9bbfd14ff1aafc698dd6d13f"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 41,
+      "chunk_index": 0,
+      "token_count": 378,
+      "token_sha256": "cf0fbfcd34d05650f5cffcdc10f5b2743b3dc8f3538e0aa9d0c29a59dc707f42"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 42,
+      "chunk_index": 0,
+      "token_count": 348,
+      "token_sha256": "d2f94a84cb10212500e19926b462740cb838ba5d62c133abd43a6807788f7d46"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 43,
+      "chunk_index": 0,
+      "token_count": 474,
+      "token_sha256": "6062a819017f9f72c4d751cb8c90b5d4cb68715f28dc671ea7799a75949bc486"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 44,
+      "chunk_index": 0,
+      "token_count": 510,
+      "token_sha256": "f95981a373e6436ff7597e6c30648ce1763e64a21510efc44abbbe0559dba3b1"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 44,
+      "chunk_index": 1,
+      "token_count": 143,
+      "token_sha256": "4d30d3275312eea4dfa735226d0104168109617e7011d4ca05029f2f0772a724"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 45,
+      "chunk_index": 0,
+      "token_count": 342,
+      "token_sha256": "7182a26f54cf3d2d177a8fdc0668eb384e7579b5f2342ade552a4e833b155e58"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 46,
+      "chunk_index": 0,
+      "token_count": 418,
+      "token_sha256": "331dfa2765fabc75bc3b20ffc211d4dcfe677a73b03be8b37b4a3376798cd0bb"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 47,
+      "chunk_index": 0,
+      "token_count": 276,
+      "token_sha256": "1c703517d708b9b3b293b01682e75df9ee44ce5f434f7e1ea574805cd9dd8b36"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 48,
+      "chunk_index": 0,
+      "token_count": 394,
+      "token_sha256": "b631d5871072fa2308dfaa75ac61245f5766f8f3e1ee7da84f7cb520b3d2ac05"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 49,
+      "chunk_index": 0,
+      "token_count": 156,
+      "token_sha256": "92eea687b83efda7efaadc0d12de5ab85b5421e8ddaaecac25d8a340a4fe1c24"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 50,
+      "chunk_index": 0,
+      "token_count": 162,
+      "token_sha256": "dc16895853bb049ad543b195c79c0471fe2df9837aebcab92fb920f5daad9337"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 51,
+      "chunk_index": 0,
+      "token_count": 477,
+      "token_sha256": "953e7d2d6638297391bea28853d006af10fada8029ea23a5748dd3b1d1367f8d"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 52,
+      "chunk_index": 0,
+      "token_count": 489,
+      "token_sha256": "4e5b258dbe04377e993709d73da15706de67148659c4448ecf507293f0081d24"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 53,
+      "chunk_index": 0,
+      "token_count": 510,
+      "token_sha256": "529259bba58a3f1e99c3a4e8f9956bdecad0fbb475bbfdf4eaf7073db0417384"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 53,
+      "chunk_index": 1,
+      "token_count": 174,
+      "token_sha256": "55b14f0d860f009e7f545aae64ef7f46cc5e2f464c247c6cb4255565ee2d088e"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 54,
+      "chunk_index": 0,
+      "token_count": 155,
+      "token_sha256": "65abb3046dc6b6bba92817c54b222ff16eae9cb7e6c2c6eff7528fa8d3df5c46"
+    },
+    {
+      "source_id": "gppb_pbd_2025_004",
+      "page": 55,
+      "chunk_index": 0,
+      "token_count": 1,
+      "token_sha256": "6cb88ea154fedc324f83d35285dac02858d7099da739f93de7695a4b4c8a9f1b"
+    },
+    {
+      "source_id": "gppb_sbb1_2025_004",
+      "page": 1,
+      "chunk_index": 0,
+      "token_count": 259,
+      "token_sha256": "60a124484e30e4fa1f60a5aa34141dde001d0c2fe479191b6821a1dfa3d1ffbb"
+    },
+    {
+      "source_id": "gppb_sbb2_2025_004",
+      "page": 1,
+      "chunk_index": 0,
+      "token_count": 484,
+      "token_sha256": "841b1b7cf80e603373b9dc98358b8d1c299d5bcf02e770d81f0c59f68ba015d2"
+    },
+    {
+      "source_id": "gppb_sbb2_2025_004",
+      "page": 2,
+      "chunk_index": 0,
+      "token_count": 115,
+      "token_sha256": "3022c5a1c103d3528fa1bc66968846231ec37c3833a80cf94f83c241da36cd04"
+    },
+    {
+      "source_id": "gppb_sbb1_2025_002",
+      "page": 1,
+      "chunk_index": 0,
+      "token_count": 235,
+      "token_sha256": "4823a60955ab4b973997f45e605fcb18f916938b24b8ea90ddf391f06b5228ec"
+    }
+  ]
+}
