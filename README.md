@@ -2,14 +2,18 @@
 
 Retrieval and evaluation layer comparing **BM25**, **local Vector search (`BAAI/bge-small-en-v1.5` ONNX)**, and **Hybrid Reciprocal Rank Fusion (RRF)** on Philippine public-procurement PDFs.
 
+## Development results
+
+Across ten answerable development questions, the top three pages contained sufficient evidence for nine questions with BM25, eight with vector search, and nine with hybrid search. Two additional questions were unanswerable and are outside those counts. See the [comparison report](dev_comparison_report.md) for a worked example and the [raw rankings](dev_results.json) for individual queries.
+
 ## Directory Layout
 
-- `inputs/` — Frozen benchmark inputs (`corpus/` with 4 official GPPB-TSO PDFs / 59 physical pages, `development.jsonl`, and unmodified `baseline_bm25.py`).
-- `retrieval/` — Modular retrievers (`corpus.py`, `bm25.py`, `vector.py`, `hybrid.py`), dynamic-cutoff scorer wrapper (`evaluator.py`), and CLI (`cli.py`).
-- `tests/test_retrieval.py` — Unit and regression tests (physical page IDs, chunk aggregation, deterministic RRF, alternative evidence set scoring, cutoff reporting at `k=1`/`k=3`, strict vector index provenance validation, BM25-only CLI independence, and report consistency).
-- `index/` — Rebuilt, provenance-validated local vector index (`vector_index.npz` + `vector_meta.json`, schema v2, 59 pages / 72 chunks) ready for immediate evaluation without rebuilding.
-- `dev_results.json` — Full machine-readable development evaluation output across all 12 questions and all 3 methods.
-- `dev_comparison_report.md` — Three-method comparison report, per-question diffs, runtime versions, and test/ranking verification.
+- [inputs/](inputs/) — Frozen benchmark inputs (`corpus/` with 4 official GPPB-TSO PDFs / 59 physical pages, `development.jsonl`, and unmodified `baseline_bm25.py`).
+- [retrieval/](retrieval/) — Modular retrievers (`corpus.py`, `bm25.py`, `vector.py`, `hybrid.py`), dynamic-cutoff scorer wrapper (`evaluator.py`), and CLI (`cli.py`).
+- [tests/test_retrieval.py](tests/test_retrieval.py) — Unit and regression tests (physical page IDs, chunk aggregation, deterministic RRF, alternative evidence set scoring, cutoff reporting at `k=1`/`k=3`, strict vector index provenance validation, BM25-only CLI independence, and report consistency).
+- [index/](index/) — Rebuilt, provenance-validated local vector index (`vector_index.npz` + `vector_meta.json`, schema v2, 59 pages / 72 chunks) ready for immediate evaluation without rebuilding.
+- [dev_results.json](dev_results.json) — Full machine-readable development evaluation output across all 12 questions and all 3 methods.
+- [dev_comparison_report.md](dev_comparison_report.md) — Three-method comparison report, per-question diffs, runtime versions, and test/ranking verification.
 
 ## 1. Install Dependencies
 
