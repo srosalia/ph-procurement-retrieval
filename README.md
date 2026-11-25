@@ -1,10 +1,33 @@
-# `ph-procurement-retrieval` — Philippine Public-Procurement Retrieval Layer
+# Philippine procurement document search
 
-Retrieval and evaluation layer comparing **BM25**, **local Vector search (`BAAI/bge-small-en-v1.5` ONNX)**, and **Hybrid Reciprocal Rank Fusion (RRF)** on Philippine public-procurement PDFs.
+A procurement analyst checking a bid requirement needs a page they can cite. This tool searches bidding documents and supplemental bulletins, returning ranked pages a reviewer can open and check. It compares keyword, meaning-based, and combined search so a team can see which approach finds usable evidence on its own questions.
 
-## Development results
+## Example from an invitation to bid
 
-Across ten answerable development questions, the top three pages contained sufficient evidence for nine questions with BM25, eight with vector search, and nine with hybrid search. Two additional questions were unanswerable and are outside those counts. See the [comparison report](dev_comparison_report.md) for a worked example and the [raw rankings](dev_results.json) for individual queries.
+**What budget and funding source does the invitation specify for outsourcing skilled workers under BAC-GDS-2025-004-EPA?** Section I, paragraph 1 gives an approved budget of **PHP 2,232,000.00** funded through the **National Expenditure Program FY 2025**. The passage is on PDF page 9, labeled page 8 in print. [Open the bidding document](inputs/corpus/gppb_pbd_bac-gds-2025-004-epa.pdf#page=9)
+
+The three searches used the same question. The diagram shows where the supporting page appeared in each result list.
+
+```mermaid
+flowchart TD
+    Q["Budget and funding-source question"] --> K["Keyword search: BM25"]
+    Q --> V["Meaning-based search: vector"]
+    K --> H["Hybrid: combine both ranked lists"]
+    V --> H
+    K --> KR["Page 9 ranked second"]
+    V --> VR["Page 9 outside the top three"]
+    H --> HR["Page 9 ranked first"]
+```
+
+## How often did the top three pages contain sufficient evidence?
+
+| Search method | Answerable development questions with sufficient evidence |
+| --- | ---: |
+| Keyword (BM25) | 9 of 10 |
+| Vector | 8 of 10 |
+| Hybrid (reciprocal rank fusion) | 9 of 10 |
+
+Hybrid moved the budget passage to first place on this question. Across the four PDFs (59 pages), hybrid and keyword search tied on this measure. The benchmark also includes two unanswerable questions, excluded from these counts. [Compare individual questions](dev_comparison_report.md) · [Inspect the raw rankings](dev_results.json)
 
 ## Directory Layout
 
