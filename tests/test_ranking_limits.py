@@ -34,7 +34,8 @@ class RankingLimitTests(unittest.TestCase):
         with TemporaryDirectory() as root:
             missing = str(Path(root) / "missing")
             for command, extra in (("retrieve", ["--query", "bid"]), ("evaluate", ["--eval-file", missing])):
-                for flag, value in (("--top-k", "0"), ("--top-k", "-1"), ("--rrf-k", "-1")):
+                for flag, value in (("--top-k", "0"), ("--top-k", "-1"),
+                                    ("--rrf-k", "-1"), ("--rrf-k", str(10**309))):
                     with self.subTest(command=command, flag=flag, value=value):
                         error = io.StringIO()
                         with redirect_stderr(error), self.assertRaises(SystemExit) as caught:
@@ -66,7 +67,7 @@ class RankingLimitTests(unittest.TestCase):
     def test_fusion_constant_checked_before_loading_or_ranking(self):
         rank = [("doc", 1, 0.5)]
         retriever = BM25Retriever([PageRecord("doc", 1, "bid")])
-        for invalid in (-1, True, 0.5):
+        for invalid in (-1, True, 0.5, 10**309):
             with self.subTest(rrf_k=invalid):
                 with self.assertRaisesRegex(ValueError, "rrf_k"):
                     reciprocal_rank_fusion(rank, rank, rrf_k=invalid)

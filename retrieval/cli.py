@@ -14,7 +14,7 @@ from .bm25 import BM25Retriever
 from .corpus import load_corpus_pages
 from .evaluator import evaluate_retriever
 from .hybrid import HybridRetriever
-from .limits import validate_rrf_k
+from .limits import validate_rrf_k, validate_top_k
 
 
 def _load_vector_module():
@@ -213,10 +213,11 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.command in ("retrieve", "evaluate"):
         command = p_ret if args.command == "retrieve" else p_eval
-        if args.top_k < 1:
-            command.error("--top-k must be positive")
-        if args.rrf_k < 0:
-            command.error("--rrf-k must be nonnegative")
+        try:
+            validate_top_k(args.top_k, allow_full=False)
+            validate_rrf_k(args.rrf_k)
+        except ValueError as exc:
+            command.error(str(exc).replace("top_k", "--top-k").replace("rrf_k", "--rrf-k"))
     args.func(args)
 
 
