@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 from typing import Any, Dict
 
+from .limits import validate_top_k
+
 
 def load_supplied_scorer(scorer_path: Path):
     """Import score_case and parse_acceptable_sets directly from the unmodified baseline_bm25.py."""
@@ -24,8 +26,7 @@ def evaluate_retriever(
     top_k: int = 3,
 ) -> Dict[str, Any]:
     """Evaluate a retriever on any supplied JSONL file using the unmodified baseline_bm25.score_case."""
-    if top_k < 1:
-        raise ValueError(f"top_k must be >= 1, got {top_k}")
+    validate_top_k(top_k, allow_full=False)
     scorer = load_supplied_scorer(scorer_path)
     cases = [json.loads(line) for line in eval_file.read_text(encoding="utf-8").splitlines() if line.strip()]
 

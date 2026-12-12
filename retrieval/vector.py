@@ -8,6 +8,7 @@ import onnxruntime as ort
 from huggingface_hub import hf_hub_download
 from tokenizers import Tokenizer
 from .corpus import PageRecord, SOURCE_FILES, load_corpus_pages
+from .limits import validate_top_k
 
 MODEL_ID = "BAAI/bge-small-en-v1.5"
 MODEL_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
@@ -414,6 +415,7 @@ class VectorRetriever:
         return cls(embedder=embedder, chunk_meta=chunk_pairs, embeddings=embeddings)
 
     def retrieve(self, query: str, top_k: int | None = None) -> List[Tuple[str, int, float]]:
+        validate_top_k(top_k)
         q_vec = self.embedder.encode_query(query)
         scores = self.embeddings @ q_vec  # Exact cosine similarity
         ranked = aggregate_chunk_scores(self.chunk_meta, scores)
