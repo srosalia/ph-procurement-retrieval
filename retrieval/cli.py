@@ -14,6 +14,7 @@ from .bm25 import BM25Retriever
 from .corpus import load_corpus_pages
 from .evaluator import evaluate_retriever
 from .hybrid import HybridRetriever
+from .limits import validate_rrf_k
 
 
 def _load_vector_module():
@@ -31,6 +32,7 @@ def build_selected_retrievers(
     rrf_k: int = 60,
 ):
     """Dispatch on selected method before initializing any vector or model assets."""
+    validate_rrf_k(rrf_k)
     pages = load_corpus_pages(corpus_dir)
     n_pages = len(pages)
 
@@ -209,6 +211,12 @@ def main(argv=None):
     p_eval.set_defaults(func=cmd_evaluate)
 
     args = ap.parse_args(argv)
+    if args.command in ("retrieve", "evaluate"):
+        command = p_ret if args.command == "retrieve" else p_eval
+        if args.top_k < 1:
+            command.error("--top-k must be positive")
+        if args.rrf_k < 0:
+            command.error("--rrf-k must be nonnegative")
     args.func(args)
 
 

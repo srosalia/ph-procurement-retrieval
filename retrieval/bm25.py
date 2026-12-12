@@ -4,6 +4,7 @@ import re
 from collections import Counter
 from typing import List, Tuple
 from .corpus import PageRecord
+from .limits import validate_top_k
 
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 
@@ -33,6 +34,7 @@ class BM25Retriever:
 
     def retrieve(self, query: str, top_k: int | None = None) -> List[Tuple[str, int, float]]:
         """Return ranked (source_id, page, score) tuples; full ranking if top_k is None."""
+        validate_top_k(top_k)
         q_tokens = tokenize(query)
         scored = []
         for sid, page_num, dl, tf in self.docs:
