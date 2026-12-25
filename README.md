@@ -1,5 +1,7 @@
 # Philippine procurement document search
 
+[![CI](https://github.com/srosalia/ph-procurement-retrieval/actions/workflows/ci.yml/badge.svg)](https://github.com/srosalia/ph-procurement-retrieval/actions/workflows/ci.yml)
+
 A procurement analyst checking a bid requirement needs a page they can cite. This tool searches bidding documents and supplemental bulletins, returning ranked pages a reviewer can open and check. It compares keyword, meaning-based, and combined search so a team can see which approach finds usable evidence on its own questions.
 
 ## Example from an invitation to bid
@@ -107,3 +109,7 @@ python3 -m retrieval.cli evaluate \
 python3 inputs/baseline_bm25.py --self-test
 python3 -m unittest discover -s tests -v
 ```
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
