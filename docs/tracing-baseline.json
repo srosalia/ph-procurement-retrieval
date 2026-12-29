@@ -1,0 +1,19 @@
+{
+  "source_commit": "55677c8d08cff7f3168e663ab517ada6b2b5a35c",
+  "files": {
+    "dev_comparison_report.md": "7669d6ac217a304de017a916e4a01f9ce5f101ea784a9ff1df82a3fd83dc94ac",
+    "dev_results.json": "112d36d85f614b57da417caefe677802de925da1a08d96183b663930ec3f871d",
+    "index/vector_index.npz": "305f1fa6313a5768d647f697f02388fcbd822223a5fe2303b025b8d05d6e7f0a",
+    "index/vector_meta.json": "a2e2a2d92d0d11a857228ede950b5e0537e999aa3a1356ea6f944213b9a2b58e",
+    "inputs/baseline_bm25.py": "ce7fb4828c82afb0643e7d5ff1107001b382d31d4022cc3bebeaa46641cacb21",
+    "inputs/corpus/gppb_pbd_bac-gds-2025-004-epa.pdf": "13ff057ca437dc42b372d672cc30c58f674b7ce5dacbc66ee7b4621471c3b110",
+    "inputs/corpus/gppb_sbb1_2024-01.pdf": "2c8d0a92256558e1f28e796909e9434fd5eb657a58661dc35951777bcefe150f",
+    "inputs/corpus/gppb_sbb1_catering_2024-01.pdf": "9d2c6fb092a45b3b0449a94c992b506255f6073b6b4e56ff016813a4564c4699",
+    "inputs/corpus/gppb_sbb2_2024-02.pdf": "992b32eba794248f34eed687b7aa35e65bf936533b22df5157f8137179301766",
+    "inputs/development.jsonl": "9c9db6b192ae4cfeebefdcec7f51304b7a8d1cfd75a9aeb889b6b2015f1239a3",
+    "requirements.txt": "6e27017846a5caa747b846b8f468a5097d926a873474c60d6202dfff5ae43cb6",
+    "retrieval/bm25.py": "4308c47a5b8f2351386f50d16a3eacecc4c18997ae8ca2f4dc70dff5f90ac9eb",
+    "retrieval/evaluator.py": "e94a3b80f9abc3c9ec9f1012d4cff5c30b25bf12977eaa26b19f0e6934696a8a",
+    "retrieval/hybrid.py": "8784dd6010ad3ada551aebdbcd9bce4a22ef9b3d1106ffac3433312c5b9062a3"
+  }
+}

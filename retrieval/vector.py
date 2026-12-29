@@ -174,11 +174,13 @@ class BGEOnnxEmbedder:
         self.pad_id = self.tokenizer.token_to_id("[PAD]")
         self.session = ort.InferenceSession(str(model_path), providers=["CPUExecutionProvider"])
 
-    def encode_token_chunks(self, token_chunks: List[List[int]], batch_size: int = 16) -> np.ndarray:
+    def encode_token_chunks(self, token_chunks: List[List[int]], batch_size: int = 16, *, trace=None) -> np.ndarray:
         """Encode pre-split content token ID lists into L2-normalized float32 embeddings."""
         all_vecs = []
         for i in range(0, len(token_chunks), batch_size):
             batch = token_chunks[i : i + batch_size]
+            if trace:
+                trace.emit("batch_start", batch=i // batch_size + 1, completed=i, chunks=len(token_chunks))
             seqs = [[self.cls_id] + ch[:MAX_CONTENT_TOKENS] + [self.sep_id] for ch in batch]
             max_len = max(len(s) for s in seqs)
             input_ids = np.full((len(seqs), max_len), self.pad_id, dtype=np.int64)
@@ -200,6 +202,9 @@ class BGEOnnxEmbedder:
             norms = np.linalg.norm(cls_emb, axis=1, keepdims=True)
             norms = np.maximum(norms, 1e-12)
             all_vecs.append(cls_emb / norms)
+            if trace:
+                trace.emit("batch_computed", batch=i // batch_size + 1,
+                           completed=i + len(batch), chunks=len(token_chunks))
         return np.vstack(all_vecs) if all_vecs else np.zeros((0, EMBEDDING_DIM), dtype=np.float32)
 
     def encode_query(self, query: str) -> np.ndarray:
@@ -347,15 +352,30 @@ class VectorRetriever:
         index_dir: Path,
         pages: List[PageRecord] | None = None,
         model_dir: Path | None = None,
+        *, trace=None, checkpoint=False,
     ) -> "VectorRetriever":
         if pages is None:
             pages = load_corpus_pages(corpus_dir)
         index_dir.mkdir(parents=True, exist_ok=True)
+        if trace:
+            trace.emit("model_load")
         embedder = BGEOnnxEmbedder(model_dir=model_dir)
+        if trace:
+            trace.context.update(model_sha256=embedder.model_sha256,
+                                 tokenizer_sha256=embedder.tokenizer_sha256)
+            trace.emit("chunk_plan")
         chunk_records, token_chunks, split_pages = build_chunk_plan(pages, embedder.tokenizer)
         corpus_prov = compute_corpus_provenance(corpus_dir, pages)
 
-        embeddings = np.ascontiguousarray(embedder.encode_token_chunks(token_chunks), dtype=np.float32)
+        if trace:
+            trace.emit("planned", chunks=len(chunk_records), pages=len(pages))
+        if checkpoint:
+            from .recovery import encode
+            embeddings = encode(trace, embedder, chunk_records, token_chunks, EMBEDDING_DIM)
+        else:
+            embeddings = np.ascontiguousarray(embedder.encode_token_chunks(token_chunks, trace=trace), dtype=np.float32)
+        if trace:
+            trace.emit("write_index")
         emb_sha256 = sha256_embedding_matrix(embeddings)
         np.savez(index_dir / "vector_index.npz", embeddings=embeddings)
         meta = {

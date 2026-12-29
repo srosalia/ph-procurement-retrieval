@@ -19,14 +19,18 @@ class PageRecord:
     text: str
 
 
-def load_corpus_pages(corpus_dir: Path) -> List[PageRecord]:
+def load_corpus_pages(corpus_dir: Path, *, trace=None) -> List[PageRecord]:
     """Load all physical PDF pages in deterministic SOURCE_FILES order."""
     pages: List[PageRecord] = []
-    for source_id, filename in SOURCE_FILES.items():
+    for number, (source_id, filename) in enumerate(SOURCE_FILES.items(), 1):
+        if trace:
+            trace.emit("extract", source_number=number)
         pdf_path = corpus_dir / filename
         if not pdf_path.exists():
             raise FileNotFoundError(f"Missing corpus PDF: {pdf_path}")
         reader = PdfReader(pdf_path)
         for page_num, page in enumerate(reader.pages, start=1):
             pages.append(PageRecord(source_id=source_id, page=page_num, text=page.extract_text() or ""))
+        if trace:
+            trace.emit("source_extracted", source_number=number, pages=len(pages))
     return pages

@@ -50,6 +50,8 @@ pip install -r requirements.txt
 
 ## 2. Build (or Rebuild) the Validated Local Vector Index
 
+For a separate build with progress and failure diagnostics, see [local tracing](docs/tracing.md).
+
 The `BAAI/bge-small-en-v1.5` ONNX model (`revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`) is downloaded automatically from Hugging Face on first run (or pass `--model-dir <local_path>` if pre-cached). Every saved index records corpus PDF SHA-256 hashes, model/tokenizer SHA-256 fingerprints, embedding/chunking config, and per-chunk token hashes, and is strictly validated on load.
 
 ```bash

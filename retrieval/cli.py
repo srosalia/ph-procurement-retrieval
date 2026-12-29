@@ -30,11 +30,14 @@ def build_selected_retrievers(
     k1: float = 1.5,
     b: float = 0.75,
     rrf_k: int = 60,
+    trace=None,
 ):
     """Dispatch on selected method before initializing any vector or model assets."""
     validate_rrf_k(rrf_k)
-    pages = load_corpus_pages(corpus_dir)
+    pages = load_corpus_pages(corpus_dir, trace=trace)
     n_pages = len(pages)
+    if trace:
+        trace.emit("extracted", pages=n_pages)
 
     if method == "bm25":
         return n_pages, {"bm25": BM25Retriever(pages, k1=k1, b=b)}, None
@@ -42,6 +45,8 @@ def build_selected_retrievers(
     if index_dir is None:
         raise ValueError(f"--index-dir is required for --method {method}")
 
+    if trace:
+        trace.emit("load_and_validate_index")
     vector_mod = _load_vector_module()
     vector_ret = vector_mod.VectorRetriever.load(
         index_dir=index_dir,
@@ -51,6 +56,11 @@ def build_selected_retrievers(
     )
     meta = json.loads((index_dir / "vector_meta.json").read_text(encoding="utf-8"))
 
+    if trace:
+        trace.context.update(model_sha256=vector_ret.embedder.model_sha256,
+                             tokenizer_sha256=vector_ret.embedder.tokenizer_sha256,
+                             model_revision=vector_mod.MODEL_REVISION)
+        trace.emit("validated", chunks=meta["indexed_chunks"])
     if method == "vector":
         return n_pages, {"vector": vector_ret}, meta
 
@@ -86,16 +96,37 @@ def cmd_index(args):
 
 
 def cmd_retrieve(args):
+    if not args.trace_file:
+        return _retrieve(args)
+    from .tracing import Trace, export
+    trace = Trace("retrieve", {"method": args.method, "top_k": args.top_k, "rrf_k": args.rrf_k})
+    try:
+        trace.inputs(args.corpus_dir)
+        _retrieve(args, trace)
+        trace.emit("ready")
+    except (Exception, KeyboardInterrupt) as exc:
+        trace.failure(exc)
+        raise
+    finally:
+        export(trace.events, args.trace_file, args.corpus_dir, args.index_dir, args.model_dir)
+
+
+def _retrieve(args, trace=None):
     n_pages, retrievers, _ = build_selected_retrievers(
         method=args.method,
         corpus_dir=args.corpus_dir,
         index_dir=args.index_dir,
         model_dir=args.model_dir,
         rrf_k=args.rrf_k,
+        trace=trace,
     )
     out = {"query": args.query, "indexed_pages": n_pages, "top_k": args.top_k, "results": {}}
     for m, ret in retrievers.items():
+        if trace:
+            trace.emit("search", method=m)
         ranked = ret.retrieve(args.query, top_k=args.top_k)
+        if trace:
+            trace.emit("ranked", method=m, hits=len(ranked))
         out["results"][m] = [{"source_id": sid, "page": pg, "score": round(sc, 6)} for sid, pg, sc in ranked]
     print(json.dumps(out, indent=2))
 
@@ -196,6 +227,7 @@ def main(argv=None):
     p_ret.add_argument("--query", type=str, required=True)
     p_ret.add_argument("--top-k", type=int, default=3)
     p_ret.add_argument("--rrf-k", type=int, default=60)
+    p_ret.add_argument("--trace-file", type=Path, help="Export redacted events to a new JSONL file")
     p_ret.set_defaults(func=cmd_retrieve)
 
     p_eval = sub.add_parser("evaluate", help="Evaluate methods on any supplied JSONL file without rebuilding the index")
@@ -210,7 +242,21 @@ def main(argv=None):
     p_eval.add_argument("--output", type=Path, default=None)
     p_eval.set_defaults(func=cmd_evaluate)
 
+    job = sub.add_parser("index-job", help="Build a traced index in a fresh directory")
+    resume = sub.add_parser("index-resume", help="Resume a stopped job using verified batches")
+    job.add_argument("--work-dir", type=Path, required=True)
+    resume.add_argument("--job-dir", type=Path, required=True)
+    for parser in (job, resume):
+        parser.add_argument("--corpus-dir", type=Path, required=True)
+        parser.add_argument("--model-dir", type=Path, required=True)
+    status = sub.add_parser("job-status", help="Inspect a local indexing timeline")
+    status.add_argument("--job-dir", type=Path, required=True)
+    for parser in (job, resume, status):
+        parser.add_argument("--trace-file", type=Path, help="Export to a new JSONL file")
     args = ap.parse_args(argv)
+    if args.command in ("index-job", "index-resume", "job-status"):
+        from . import tracing
+        return tracing.index_job(args) if args.command != "job-status" else tracing.status(args)
     if args.command in ("retrieve", "evaluate"):
         command = p_ret if args.command == "retrieve" else p_eval
         try:
