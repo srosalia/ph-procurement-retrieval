@@ -6,7 +6,7 @@ A procurement analyst checking a bid requirement needs a page they can cite. Thi
 
 ## Example from an invitation to bid
 
-**What budget and funding source does the invitation specify for outsourcing skilled workers under BAC-GDS-2025-004-EPA?** Section I, paragraph 1 gives an approved budget of **PHP 2,232,000.00** funded through the **National Expenditure Program FY 2025**. The passage is on PDF page 9, labeled page 8 in print. [Open the bidding document](inputs/corpus/gppb_pbd_bac-gds-2025-004-epa.pdf#page=9)
+**What is the Approved Budget for the Contract (ABC) and funding source for BAC-GDS-2025-004-EPA under Section I (Invitation to Bid), paragraph 1?** Section I, paragraph 1 gives an approved budget of **PHP 2,232,000.00** funded through the **National Expenditure Program FY 2025**. The passage is on PDF page 9, labeled page 8 in print. [Open the bidding document](inputs/corpus/gppb_pbd_bac-gds-2025-004-epa.pdf#page=9)
 
 The three searches used the same question. The diagram shows where the supporting page appeared in each result list.
 
