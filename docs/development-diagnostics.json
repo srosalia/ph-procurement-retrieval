@@ -1,0 +1,1347 @@
+{
+  "split": "development",
+  "indexed_pages": 59,
+  "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "environment": {
+    "python": "3.12.13",
+    "system": "Darwin",
+    "architecture": "arm64",
+    "numpy": "2.1.3",
+    "onnxruntime": "1.31.1",
+    "pypdf": "6.21.4",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "2.4.0"
+  },
+  "shared_setup_ms": 2776.518417,
+  "warmup_passes": 1,
+  "measured_passes": 10,
+  "methods": {
+    "bm25": {
+      "quality": {
+        "answerable": 10,
+        "unscored": 2,
+        "hit": {
+          "1": 7,
+          "2": 8,
+          "3": 9
+        },
+        "sufficient": {
+          "1": 5,
+          "2": 8,
+          "3": 9
+        },
+        "all_annotated_at_3": 7,
+        "mrr_at_3": 0.783333,
+        "misses": [
+          "dev-07"
+        ]
+      },
+      "cases": [
+        {
+          "id": "dev-01",
+          "type": "exact_lookup",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              13
+            ],
+            [
+              "gppb_pbd_2025_004",
+              9
+            ],
+            [
+              "gppb_pbd_2025_004",
+              17
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 2,
+          "first_sufficient": 2,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            401000,
+            423458,
+            393959,
+            407833,
+            402375,
+            398958,
+            408042,
+            413250,
+            400417,
+            406459
+          ]
+        },
+        {
+          "id": "dev-02",
+          "type": "exact_lookup",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              21
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ],
+            [
+              "gppb_pbd_2025_004",
+              15
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            471334,
+            502292,
+            462375,
+            474416,
+            487583,
+            485958,
+            474542,
+            494334,
+            476875,
+            468250
+          ]
+        },
+        {
+          "id": "dev-03",
+          "type": "exact_lookup",
+          "top3": [
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            415667,
+            423416,
+            405834,
+            424917,
+            407292,
+            417125,
+            446917,
+            441458,
+            421417,
+            425125
+          ]
+        },
+        {
+          "id": "dev-04",
+          "type": "natural_language",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              9
+            ],
+            [
+              "gppb_pbd_2025_004",
+              44
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            368333,
+            377792,
+            377750,
+            366084,
+            364500,
+            383709,
+            364917,
+            378708,
+            383334,
+            374917
+          ]
+        },
+        {
+          "id": "dev-05",
+          "type": "natural_language",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              39
+            ],
+            [
+              "gppb_pbd_2025_004",
+              41
+            ],
+            [
+              "gppb_pbd_2025_004",
+              42
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 3,
+          "first_sufficient": 3,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            249708,
+            275333,
+            265584,
+            254375,
+            270000,
+            258084,
+            260834,
+            271292,
+            254708,
+            260167
+          ]
+        },
+        {
+          "id": "dev-06",
+          "type": "natural_language",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              45
+            ],
+            [
+              "gppb_pbd_2025_004",
+              26
+            ],
+            [
+              "gppb_pbd_2025_004",
+              13
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            291583,
+            289041,
+            296958,
+            300834,
+            288208,
+            285417,
+            304958,
+            299833,
+            291416,
+            303958
+          ]
+        },
+        {
+          "id": "dev-07",
+          "type": "natural_language",
+          "top3": [
+            [
+              "gppb_sbb2_2025_004",
+              2
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ],
+            [
+              "gppb_pbd_2025_004",
+              9
+            ]
+          ],
+          "outcome": "no_hit",
+          "first_hit": 20,
+          "first_sufficient": 20,
+          "all_annotated_at_3": false,
+          "missing_by_route": [
+            [
+              {
+                "source_id": "gppb_pbd_2025_004",
+                "page": 14,
+                "rank": 20
+              }
+            ]
+          ],
+          "samples_ns": [
+            256209,
+            273125,
+            287458,
+            263583,
+            259333,
+            278916,
+            261625,
+            266167,
+            282458,
+            262667
+          ]
+        },
+        {
+          "id": "dev-08",
+          "type": "multi_passage",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              9
+            ],
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 2,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            363792,
+            388208,
+            370333,
+            381292,
+            384083,
+            365375,
+            368375,
+            384292,
+            371583,
+            368125
+          ]
+        },
+        {
+          "id": "dev-09",
+          "type": "multi_passage",
+          "top3": [
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 2,
+          "all_annotated_at_3": false,
+          "samples_ns": [
+            314959,
+            310875,
+            319084,
+            332000,
+            311209,
+            310291,
+            322583,
+            309834,
+            316417,
+            324250
+          ]
+        },
+        {
+          "id": "dev-10",
+          "type": "multi_passage",
+          "top3": [
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": false,
+          "samples_ns": [
+            404583,
+            412000,
+            447916,
+            431083,
+            420500,
+            433208,
+            421000,
+            443291,
+            434250,
+            430166
+          ]
+        },
+        {
+          "id": "dev-11",
+          "type": "unanswerable",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              1
+            ],
+            [
+              "gppb_pbd_2025_004",
+              9
+            ],
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ]
+          ],
+          "outcome": "unanswerable_unscored",
+          "samples_ns": [
+            331291,
+            334792,
+            345375,
+            462625,
+            344042,
+            330834,
+            333750,
+            349125,
+            338375,
+            333750
+          ]
+        },
+        {
+          "id": "dev-12",
+          "type": "unanswerable",
+          "top3": [
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ],
+            [
+              "gppb_pbd_2025_004",
+              5
+            ],
+            [
+              "gppb_pbd_2025_004",
+              9
+            ]
+          ],
+          "outcome": "unanswerable_unscored",
+          "samples_ns": [
+            293417,
+            287375,
+            295125,
+            303416,
+            291542,
+            290291,
+            299125,
+            296292,
+            299125,
+            303708
+          ]
+        }
+      ],
+      "warm_search": {
+        "count": 120,
+        "median_ms": 0.364146,
+        "p95_ms": 0.474416
+      }
+    },
+    "vector": {
+      "quality": {
+        "answerable": 10,
+        "unscored": 2,
+        "hit": {
+          "1": 8,
+          "2": 8,
+          "3": 8
+        },
+        "sufficient": {
+          "1": 7,
+          "2": 7,
+          "3": 8
+        },
+        "all_annotated_at_3": 5,
+        "mrr_at_3": 0.8,
+        "misses": [
+          "dev-01",
+          "dev-07"
+        ]
+      },
+      "cases": [
+        {
+          "id": "dev-01",
+          "type": "exact_lookup",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              10
+            ],
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ]
+          ],
+          "outcome": "no_hit",
+          "first_hit": 4,
+          "first_sufficient": 4,
+          "all_annotated_at_3": false,
+          "missing_by_route": [
+            [
+              {
+                "source_id": "gppb_pbd_2025_004",
+                "page": 9,
+                "rank": 4
+              }
+            ]
+          ],
+          "samples_ns": [
+            9217458,
+            9293375,
+            8960750,
+            9886375,
+            10489291,
+            9714167,
+            9324875,
+            9243667,
+            9665542,
+            9107792
+          ]
+        },
+        {
+          "id": "dev-02",
+          "type": "exact_lookup",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              21
+            ],
+            [
+              "gppb_pbd_2025_004",
+              18
+            ],
+            [
+              "gppb_pbd_2025_004",
+              17
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            10053292,
+            10546834,
+            10155292,
+            10417750,
+            10550750,
+            10606291,
+            20897291,
+            10486250,
+            10205959,
+            10222625
+          ]
+        },
+        {
+          "id": "dev-03",
+          "type": "exact_lookup",
+          "top3": [
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            9643000,
+            9794916,
+            9403666,
+            10317208,
+            10295167,
+            9779625,
+            9948792,
+            9396208,
+            9470917,
+            9643584
+          ]
+        },
+        {
+          "id": "dev-04",
+          "type": "natural_language",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              9
+            ],
+            [
+              "gppb_pbd_2025_004",
+              13
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            8319000,
+            8561542,
+            8125833,
+            9534791,
+            11815334,
+            8696875,
+            8899125,
+            8157000,
+            8430792,
+            8278209
+          ]
+        },
+        {
+          "id": "dev-05",
+          "type": "natural_language",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              42
+            ],
+            [
+              "gppb_pbd_2025_004",
+              43
+            ],
+            [
+              "gppb_pbd_2025_004",
+              45
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            7941417,
+            8101791,
+            8904709,
+            12157833,
+            8818625,
+            8828292,
+            8363333,
+            8115458,
+            7993500,
+            8221500
+          ]
+        },
+        {
+          "id": "dev-06",
+          "type": "natural_language",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              45
+            ],
+            [
+              "gppb_pbd_2025_004",
+              44
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              2
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            8028542,
+            7920208,
+            8394375,
+            8851541,
+            8453833,
+            8602291,
+            8407750,
+            10817042,
+            8295458,
+            8101458
+          ]
+        },
+        {
+          "id": "dev-07",
+          "type": "natural_language",
+          "top3": [
+            [
+              "gppb_sbb2_2025_004",
+              2
+            ],
+            [
+              "gppb_pbd_2025_004",
+              9
+            ],
+            [
+              "gppb_pbd_2025_004",
+              23
+            ]
+          ],
+          "outcome": "no_hit",
+          "first_hit": 5,
+          "first_sufficient": 5,
+          "all_annotated_at_3": false,
+          "missing_by_route": [
+            [
+              {
+                "source_id": "gppb_pbd_2025_004",
+                "page": 14,
+                "rank": 5
+              }
+            ]
+          ],
+          "samples_ns": [
+            5607958,
+            5820667,
+            5548209,
+            5759417,
+            5661958,
+            6078459,
+            6186750,
+            5736959,
+            5765375,
+            5552291
+          ]
+        },
+        {
+          "id": "dev-08",
+          "type": "multi_passage",
+          "top3": [
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ],
+            [
+              "gppb_pbd_2025_004",
+              9
+            ],
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": false,
+          "samples_ns": [
+            8937666,
+            9941291,
+            9019709,
+            10975416,
+            8910667,
+            9004833,
+            8806709,
+            8851833,
+            9052167,
+            8892792
+          ]
+        },
+        {
+          "id": "dev-09",
+          "type": "multi_passage",
+          "top3": [
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 3,
+          "all_annotated_at_3": false,
+          "samples_ns": [
+            8952000,
+            9322875,
+            15704875,
+            8849833,
+            9485292,
+            11393958,
+            8790667,
+            8864583,
+            8683375,
+            8732375
+          ]
+        },
+        {
+          "id": "dev-10",
+          "type": "multi_passage",
+          "top3": [
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": false,
+          "samples_ns": [
+            9471708,
+            9547084,
+            9855750,
+            11987041,
+            10852792,
+            10029334,
+            13161875,
+            13587000,
+            9657833,
+            9781792
+          ]
+        },
+        {
+          "id": "dev-11",
+          "type": "unanswerable",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ]
+          ],
+          "outcome": "unanswerable_unscored",
+          "samples_ns": [
+            8717875,
+            9004333,
+            9252750,
+            9009209,
+            9652500,
+            9431333,
+            9083333,
+            8909250,
+            9235333,
+            9051083
+          ]
+        },
+        {
+          "id": "dev-12",
+          "type": "unanswerable",
+          "top3": [
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ],
+            [
+              "gppb_pbd_2025_004",
+              1
+            ]
+          ],
+          "outcome": "unanswerable_unscored",
+          "samples_ns": [
+            8551250,
+            8644875,
+            8844334,
+            9587000,
+            10013292,
+            9055959,
+            8816292,
+            8755625,
+            8854417,
+            8577250
+          ]
+        }
+      ],
+      "warm_search": {
+        "count": 120,
+        "median_ms": 9.014459,
+        "p95_ms": 11.815334
+      }
+    },
+    "hybrid": {
+      "quality": {
+        "answerable": 10,
+        "unscored": 2,
+        "hit": {
+          "1": 9,
+          "2": 9,
+          "3": 9
+        },
+        "sufficient": {
+          "1": 7,
+          "2": 8,
+          "3": 9
+        },
+        "all_annotated_at_3": 6,
+        "mrr_at_3": 0.9,
+        "misses": [
+          "dev-07"
+        ]
+      },
+      "cases": [
+        {
+          "id": "dev-01",
+          "type": "exact_lookup",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              9
+            ],
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ],
+            [
+              "gppb_pbd_2025_004",
+              13
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            9450917,
+            9823459,
+            9415875,
+            9708000,
+            9975584,
+            14406458,
+            11209333,
+            10359000,
+            9709666,
+            9600542
+          ]
+        },
+        {
+          "id": "dev-02",
+          "type": "exact_lookup",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              21
+            ],
+            [
+              "gppb_pbd_2025_004",
+              15
+            ],
+            [
+              "gppb_pbd_2025_004",
+              18
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            10783084,
+            11004542,
+            10675958,
+            10711250,
+            11119792,
+            13272917,
+            11145625,
+            11136209,
+            10854875,
+            10735208
+          ]
+        },
+        {
+          "id": "dev-03",
+          "type": "exact_lookup",
+          "top3": [
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            10236250,
+            10000334,
+            9896208,
+            10221542,
+            10517625,
+            11441958,
+            10057458,
+            15357667,
+            10127834,
+            9978000
+          ]
+        },
+        {
+          "id": "dev-04",
+          "type": "natural_language",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              9
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ],
+            [
+              "gppb_pbd_2025_004",
+              13
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            8653500,
+            8563667,
+            10666000,
+            9510542,
+            9466500,
+            9789333,
+            8845750,
+            8582208,
+            8882792,
+            8785833
+          ]
+        },
+        {
+          "id": "dev-05",
+          "type": "natural_language",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              42
+            ],
+            [
+              "gppb_pbd_2025_004",
+              39
+            ],
+            [
+              "gppb_pbd_2025_004",
+              41
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            8203958,
+            8356583,
+            8501375,
+            8458292,
+            9040125,
+            8586209,
+            9582709,
+            8347500,
+            8423791,
+            8587708
+          ]
+        },
+        {
+          "id": "dev-06",
+          "type": "natural_language",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              45
+            ],
+            [
+              "gppb_pbd_2025_004",
+              44
+            ],
+            [
+              "gppb_pbd_2025_004",
+              18
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": true,
+          "samples_ns": [
+            8247541,
+            8570334,
+            8399167,
+            8840667,
+            8917000,
+            9179166,
+            9231208,
+            8807833,
+            8703458,
+            8527500
+          ]
+        },
+        {
+          "id": "dev-07",
+          "type": "natural_language",
+          "top3": [
+            [
+              "gppb_sbb2_2025_004",
+              2
+            ],
+            [
+              "gppb_pbd_2025_004",
+              9
+            ],
+            [
+              "gppb_pbd_2025_004",
+              23
+            ]
+          ],
+          "outcome": "no_hit",
+          "first_hit": 8,
+          "first_sufficient": 8,
+          "all_annotated_at_3": false,
+          "missing_by_route": [
+            [
+              {
+                "source_id": "gppb_pbd_2025_004",
+                "page": 14,
+                "rank": 8
+              }
+            ]
+          ],
+          "samples_ns": [
+            5798000,
+            5987000,
+            6030959,
+            6182333,
+            6035333,
+            5988833,
+            6587333,
+            6089250,
+            5940916,
+            5967291
+          ]
+        },
+        {
+          "id": "dev-08",
+          "type": "multi_passage",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              9
+            ],
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 2,
+          "all_annotated_at_3": false,
+          "samples_ns": [
+            9278084,
+            9119084,
+            9464375,
+            18015167,
+            11160625,
+            10583958,
+            9365750,
+            9428083,
+            9161708,
+            9293292
+          ]
+        },
+        {
+          "id": "dev-09",
+          "type": "multi_passage",
+          "top3": [
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 3,
+          "all_annotated_at_3": false,
+          "samples_ns": [
+            9256667,
+            9258292,
+            9176375,
+            10088500,
+            9562125,
+            10134917,
+            9455250,
+            9195834,
+            9389167,
+            9668792
+          ]
+        },
+        {
+          "id": "dev-10",
+          "type": "multi_passage",
+          "top3": [
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ]
+          ],
+          "outcome": "sufficient",
+          "first_hit": 1,
+          "first_sufficient": 1,
+          "all_annotated_at_3": false,
+          "samples_ns": [
+            10089458,
+            9841250,
+            10719000,
+            10732250,
+            10293792,
+            10483541,
+            10533084,
+            12940958,
+            10327625,
+            9899000
+          ]
+        },
+        {
+          "id": "dev-11",
+          "type": "unanswerable",
+          "top3": [
+            [
+              "gppb_pbd_2025_004",
+              1
+            ],
+            [
+              "gppb_pbd_2025_004",
+              9
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ]
+          ],
+          "outcome": "unanswerable_unscored",
+          "samples_ns": [
+            9005250,
+            9137750,
+            9467958,
+            9510167,
+            11014791,
+            9400750,
+            9482500,
+            9146250,
+            9274292,
+            9141541
+          ]
+        },
+        {
+          "id": "dev-12",
+          "type": "unanswerable",
+          "top3": [
+            [
+              "gppb_sbb1_2025_002",
+              1
+            ],
+            [
+              "gppb_pbd_2025_004",
+              1
+            ],
+            [
+              "gppb_sbb2_2025_004",
+              1
+            ]
+          ],
+          "outcome": "unanswerable_unscored",
+          "samples_ns": [
+            9433917,
+            8849500,
+            9264625,
+            10900833,
+            10235083,
+            9167500,
+            9063459,
+            9213125,
+            9181042,
+            9467417
+          ]
+        }
+      ],
+      "warm_search": {
+        "count": 120,
+        "median_ms": 9.442417,
+        "p95_ms": 11.209333
+      }
+    }
+  }
+}

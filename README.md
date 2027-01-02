@@ -31,6 +31,14 @@ flowchart TD
 
 Hybrid moved the budget passage to first place on this question. Across the four PDFs (59 pages), hybrid and keyword search tied on this measure. The benchmark also includes two unanswerable questions, excluded from these counts. [Compare individual questions](dev_comparison_report.md) · [Inspect the raw rankings](dev_results.json)
 
+[See first-page evidence, missed pages and local search times](docs/development-diagnostics.md)
+
+## Review a cited answer offline
+
+[Try local AI generation or replay a recorded example](docs/answer-drafts.md). Each draft links to its supporting PDF pages. If a citation fails validation, the application withholds the draft. Review the evidence before relying on the answer.
+
+[See how the budget lookup recovered two missing answers](docs/budget-recheck.md) · [Original answer evaluation](docs/answer-quality.md)
+
 ## Directory Layout
 
 - [inputs/](inputs/) — Frozen benchmark inputs (`corpus/` with 4 official GPPB-TSO PDFs / 59 physical pages, `development.jsonl`, and unmodified `baseline_bm25.py`).

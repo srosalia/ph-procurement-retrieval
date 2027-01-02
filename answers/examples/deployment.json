@@ -1,0 +1,14 @@
+{
+  "question": "How many days does the Invitation to Bid allow for deployment of skilled workers?",
+  "request_sha256": "7a43f3d94945787e31f4f0f6d4e3aecfc1e585e27d667872b728d8df8b220fc3",
+  "response": {
+    "sufficient": true,
+    "claims": [
+      {
+        "statement": "Deployment of Skilled Workers is required within 10 calendar days upon receipt of notice from the Administrative Division.",
+        "passage": 1,
+        "quote": "Deployment of Skilled Workers is required within 10 calendar days upon receipt of notice from the Administrative Division."
+      }
+    ]
+  }
+}

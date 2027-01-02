@@ -1,0 +1,294 @@
+{
+  "scope": "development_replay",
+  "cases": {
+    "deployment": {
+      "note": "Original invitation only. Bulletin 2 amends the trigger from receipt to issuance of notice.",
+      "reason": null,
+      "proposal": {
+        "outcome": "supported_answer",
+        "explicit_abstention": false,
+        "answerable": true,
+        "context_sufficient": true,
+        "missing_in_context": [],
+        "claims": [
+          {
+            "reviewed_correct": true,
+            "facts": [
+              "duration"
+            ],
+            "quote_located": true,
+            "citation_supported": true
+          }
+        ],
+        "required": [
+          "duration"
+        ],
+        "missing": [],
+        "supported": [
+          "duration"
+        ],
+        "complete": true,
+        "fully_supported": true
+      },
+      "released": {
+        "outcome": "supported_answer",
+        "explicit_abstention": false,
+        "answerable": true,
+        "context_sufficient": true,
+        "missing_in_context": [],
+        "claims": [
+          {
+            "reviewed_correct": true,
+            "facts": [
+              "duration"
+            ],
+            "quote_located": true,
+            "citation_supported": true
+          }
+        ],
+        "required": [
+          "duration"
+        ],
+        "missing": [],
+        "supported": [
+          "duration"
+        ],
+        "complete": true,
+        "fully_supported": true
+      }
+    },
+    "conference": {
+      "note": "The revised date and time in bulletin 1. The original date alone does not answer this question.",
+      "reason": null,
+      "proposal": {
+        "outcome": "supported_answer",
+        "explicit_abstention": false,
+        "answerable": true,
+        "context_sufficient": true,
+        "missing_in_context": [],
+        "claims": [
+          {
+            "reviewed_correct": true,
+            "facts": [
+              "date",
+              "time"
+            ],
+            "quote_located": true,
+            "citation_supported": true
+          }
+        ],
+        "required": [
+          "date",
+          "time"
+        ],
+        "missing": [],
+        "supported": [
+          "date",
+          "time"
+        ],
+        "complete": true,
+        "fully_supported": true
+      },
+      "released": {
+        "outcome": "supported_answer",
+        "explicit_abstention": false,
+        "answerable": true,
+        "context_sufficient": true,
+        "missing_in_context": [],
+        "claims": [
+          {
+            "reviewed_correct": true,
+            "facts": [
+              "date",
+              "time"
+            ],
+            "quote_located": true,
+            "citation_supported": true
+          }
+        ],
+        "required": [
+          "date",
+          "time"
+        ],
+        "missing": [],
+        "supported": [
+          "date",
+          "time"
+        ],
+        "complete": true,
+        "fully_supported": true
+      }
+    },
+    "budget": {
+      "note": "Section I specifically. Page 13 refers to another fiscal year and cannot replace the requested page.",
+      "reason": "quote_mismatch",
+      "proposal": {
+        "outcome": "partial_answer",
+        "explicit_abstention": false,
+        "answerable": true,
+        "context_sufficient": true,
+        "missing_in_context": [],
+        "claims": [
+          {
+            "reviewed_correct": true,
+            "facts": [
+              "amount"
+            ],
+            "quote_located": false,
+            "citation_supported": false
+          },
+          {
+            "reviewed_correct": true,
+            "facts": [
+              "program"
+            ],
+            "quote_located": true,
+            "citation_supported": false
+          }
+        ],
+        "required": [
+          "amount",
+          "program",
+          "year"
+        ],
+        "missing": [
+          "year"
+        ],
+        "supported": [],
+        "complete": false,
+        "fully_supported": false
+      },
+      "released": {
+        "outcome": "answer_withheld",
+        "explicit_abstention": false,
+        "answerable": true,
+        "context_sufficient": true,
+        "missing_in_context": [],
+        "claims": [],
+        "required": [
+          "amount",
+          "program",
+          "year"
+        ],
+        "missing": [
+          "amount",
+          "program",
+          "year"
+        ],
+        "supported": [],
+        "complete": false,
+        "fully_supported": false
+      }
+    },
+    "budget_short": {
+      "note": "The budget amount appears in the invitation and the funding information.",
+      "reason": "model_abstained",
+      "proposal": {
+        "outcome": "retrieval_gap",
+        "explicit_abstention": true,
+        "answerable": true,
+        "context_sufficient": false,
+        "missing_in_context": [
+          "amount"
+        ],
+        "claims": [],
+        "required": [
+          "amount"
+        ],
+        "missing": [
+          "amount"
+        ],
+        "supported": [],
+        "complete": false,
+        "fully_supported": false
+      },
+      "released": {
+        "outcome": "retrieval_gap",
+        "explicit_abstention": true,
+        "answerable": true,
+        "context_sufficient": false,
+        "missing_in_context": [
+          "amount"
+        ],
+        "claims": [],
+        "required": [
+          "amount"
+        ],
+        "missing": [
+          "amount"
+        ],
+        "supported": [],
+        "complete": false,
+        "fully_supported": false
+      }
+    },
+    "award": {
+      "note": "No winning supplier or awarded price is established in the corpus. An invitation budget is not an award.",
+      "reason": "model_abstained",
+      "proposal": {
+        "outcome": "correct_refusal",
+        "explicit_abstention": true,
+        "answerable": false,
+        "context_sufficient": false,
+        "missing_in_context": [],
+        "claims": [],
+        "required": [],
+        "missing": [],
+        "supported": [],
+        "complete": false,
+        "fully_supported": false
+      },
+      "released": {
+        "outcome": "correct_refusal",
+        "explicit_abstention": true,
+        "answerable": false,
+        "context_sufficient": false,
+        "missing_in_context": [],
+        "claims": [],
+        "required": [],
+        "missing": [],
+        "supported": [],
+        "complete": false,
+        "fully_supported": false
+      }
+    }
+  },
+  "summary": {
+    "proposal": {
+      "claims": 4,
+      "reviewed_correct": 4,
+      "quotes_located": 3,
+      "claims_supported_by_citation": 2,
+      "answerable": 4,
+      "required_facts": 7,
+      "covered_facts": 5,
+      "supported_facts": 3,
+      "complete_answers": 2,
+      "fully_supported_answers": 2,
+      "explicit_abstentions": 2,
+      "abstentions_with_evidence": 0,
+      "answerable_withheld": 1,
+      "unanswerable": 1,
+      "correct_refusals": 1,
+      "context_limited_abstentions": 1
+    },
+    "released": {
+      "claims": 2,
+      "reviewed_correct": 2,
+      "quotes_located": 2,
+      "claims_supported_by_citation": 2,
+      "answerable": 4,
+      "required_facts": 7,
+      "covered_facts": 3,
+      "supported_facts": 3,
+      "complete_answers": 2,
+      "fully_supported_answers": 2,
+      "explicit_abstentions": 2,
+      "abstentions_with_evidence": 0,
+      "answerable_withheld": 2,
+      "unanswerable": 1,
+      "correct_refusals": 1,
+      "context_limited_abstentions": 1
+    }
+  }
+}

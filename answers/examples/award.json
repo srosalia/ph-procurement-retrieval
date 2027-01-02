@@ -1,0 +1,8 @@
+{
+  "question": "Who won the contract for outsourcing skilled workers and what was the final awarded price?",
+  "request_sha256": "a56d4ef36c38b16ad5355ef218e67aab68eedd833f16c70480f84e59434d0908",
+  "response": {
+    "sufficient": false,
+    "claims": []
+  }
+}

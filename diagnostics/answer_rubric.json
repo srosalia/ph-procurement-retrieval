@@ -1,0 +1,59 @@
+{
+  "deployment": {
+    "question": "How many days does the Invitation to Bid allow for deployment of skilled workers?",
+    "note": "Original invitation only. Bulletin 2 amends the trigger from receipt to issuance of notice.",
+    "facts": {
+      "duration": ["gppb_pbd_2025_004", 9, "Deployment of Skilled Workers is required within 10 calendar days upon receipt of notice from the Administrative Division"]
+    },
+    "statements": {
+      "Deployment of Skilled Workers is required within 10 calendar days upon receipt of notice from the Administrative Division.": ["duration"],
+      "Deployment of skilled workers is required within 10 calendar days.": ["duration"]
+    }
+  },
+  "conference": {
+    "question": "When was the pre-bid conference moved to by Supplemental/Bid Bulletin No. 1 for the outsourcing of skilled workers?",
+    "note": "The revised date and time in bulletin 1. The original date alone does not answer this question.",
+    "facts": {
+      "date": ["gppb_sbb1_2025_004", 1, "to 29 October 2024"],
+      "time": ["gppb_sbb1_2025_004", 1, "29 October 2024, 9:00 AM"]
+    },
+    "statements": {
+      "The Pre-Bid Conference is moved from 23 October, 11:00 AM to 29 October 2024, 9:00 AM.": ["date", "time"],
+      "The pre-bid conference was moved to 29 October 2024.": ["date"],
+      "The revised time is 9:00 AM.": ["time"]
+    }
+  },
+  "budget": {
+    "question": "What is the Approved Budget for the Contract (ABC) and funding source for BAC-GDS-2025-004-EPA under Section I (Invitation to Bid), paragraph 1?",
+    "note": "Section I specifically. Page 13 refers to another fiscal year and cannot replace the requested page.",
+    "facts": {
+      "amount": ["gppb_pbd_2025_004", 9, "Php2,232,000.00) being the ABC"],
+      "program": ["gppb_pbd_2025_004", 9, "through the National Expenditure Program"],
+      "year": ["gppb_pbd_2025_004", 9, "National Expenditure Program FY 2025"]
+    },
+    "statements": {
+      "The Approved Budget for the Contract is Two Million Two Hundred Thirty-Two Thousand Pesos (Php2,232,000.00).": ["amount"],
+      "The funding source for the Contract is NGA, the National Expenditure Program.": ["program"],
+      "The funding source is the National Expenditure Program FY 2025.": ["program", "year"]
+    }
+  },
+  "budget_short": {
+    "question": "What is the approved budget for outsourcing skilled workers in BAC-GDS-2025-004-EPA?",
+    "note": "The budget amount appears in the invitation and the funding information.",
+    "facts": {
+      "amount": ["gppb_pbd_2025_004", 9, "Php2,232,000.00) being the ABC"]
+    },
+    "alternatives": {
+      "amount": [["gppb_pbd_2025_004", 13, "in the amount of Two Million Two Hundred Thirty -Two Thousand Pesos (Php2,232,000.00)"]]
+    },
+    "statements": {
+      "The approved budget is Php2,232,000.00.": ["amount"]
+    }
+  },
+  "award": {
+    "question": "Who won the contract for outsourcing skilled workers and what was the final awarded price?",
+    "note": "No winning supplier or awarded price is established in the corpus. An invitation budget is not an award.",
+    "facts": {},
+    "statements": {}
+  }
+}

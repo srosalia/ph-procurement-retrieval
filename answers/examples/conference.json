@@ -1,0 +1,14 @@
+{
+  "question": "When was the pre-bid conference moved to by Supplemental/Bid Bulletin No. 1 for the outsourcing of skilled workers?",
+  "request_sha256": "afb9b60739a84e30efa51e8c0a3def994aa4843a5e4f2afa8b4f80498cb56675",
+  "response": {
+    "sufficient": true,
+    "claims": [
+      {
+        "statement": "The Pre-Bid Conference is moved from 23 October, 11:00 AM to 29 October 2024, 9:00 AM.",
+        "passage": 1,
+        "quote": "the Pre-Bid Conference is moved from 23 October, 11:00 AM to 29 October 2024, 9:00 AM."
+      }
+    ]
+  }
+}

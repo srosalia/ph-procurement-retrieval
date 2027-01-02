@@ -1,0 +1,19 @@
+{
+  "question": "What is the Approved Budget for the Contract (ABC) and funding source for BAC-GDS-2025-004-EPA under Section I (Invitation to Bid), paragraph 1?",
+  "request_sha256": "0b786cd8b98081fb4eed5b1bd38fc7adea7daa2528d4c6cd34c72796b469f46c",
+  "response": {
+    "sufficient": true,
+    "claims": [
+      {
+        "statement": "The Approved Budget for the Contract is Two Million Two Hundred Thirty-Two Thousand Pesos (Php2,232,000.00).",
+        "passage": 1,
+        "quote": "The Government Procurement Policy Board – Technical Support Office (GPPB -TSO), through the National Expenditure Program FY 2025 intends to apply the sum of Two Million Two Hundred Thirty-Two Thousand Pesos (Php2,232,000.00) being the ABC to payments under the contract for Outsourcing of Skilled Workers with identification number BAC -GDS-2025-004-EPA."
+      },
+      {
+        "statement": "The funding source for the Contract is NGA, the National Expenditure Program.",
+        "passage": 3,
+        "quote": "2.2. The source of funding is: a. NGA, the National Expenditure Program."
+      }
+    ]
+  }
+}

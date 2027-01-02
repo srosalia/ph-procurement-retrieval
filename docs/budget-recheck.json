@@ -1,0 +1,332 @@
+{
+  "scope": "development_replay_with_invitation_lookup",
+  "cases": {
+    "deployment": {
+      "before": "supported_answer",
+      "initial_pages": [
+        [
+          "gppb_pbd_2025_004",
+          9
+        ],
+        [
+          "gppb_sbb2_2025_004",
+          1
+        ],
+        [
+          "gppb_sbb2_2025_004",
+          2
+        ]
+      ],
+      "result": {
+        "status": "draft",
+        "answer": "Deployment of Skilled Workers is required within 10 calendar days upon receipt of notice from the Administrative Division. [1]",
+        "citations": [
+          {
+            "id": 1,
+            "source_id": "gppb_pbd_2025_004",
+            "page": 9,
+            "quote": "Deployment of Skilled Workers is required within 10 calendar days upon receipt of notice from the Administrative Division.",
+            "document": "inputs/corpus/gppb_pbd_bac-gds-2025-004-epa.pdf#page=9"
+          }
+        ],
+        "requires_review": true
+      },
+      "after": {
+        "outcome": "supported_answer",
+        "explicit_abstention": false,
+        "answerable": true,
+        "context_sufficient": true,
+        "missing_in_context": [],
+        "claims": [
+          {
+            "reviewed_correct": true,
+            "facts": [
+              "duration"
+            ],
+            "quote_located": true,
+            "citation_supported": true
+          }
+        ],
+        "required": [
+          "duration"
+        ],
+        "missing": [],
+        "supported": [
+          "duration"
+        ],
+        "complete": true,
+        "fully_supported": true
+      }
+    },
+    "conference": {
+      "before": "supported_answer",
+      "initial_pages": [
+        [
+          "gppb_sbb1_2025_004",
+          1
+        ],
+        [
+          "gppb_sbb2_2025_004",
+          1
+        ],
+        [
+          "gppb_pbd_2025_004",
+          9
+        ]
+      ],
+      "result": {
+        "status": "draft",
+        "answer": "The Pre-Bid Conference is moved from 23 October, 11:00 AM to 29 October 2024, 9:00 AM. [1]",
+        "citations": [
+          {
+            "id": 1,
+            "source_id": "gppb_sbb1_2025_004",
+            "page": 1,
+            "quote": "the Pre-Bid Conference is moved from 23 October, 11:00 AM to 29 October 2024, 9:00 AM.",
+            "document": "inputs/corpus/gppb_sbb1_2024-01.pdf#page=1"
+          }
+        ],
+        "requires_review": true
+      },
+      "after": {
+        "outcome": "supported_answer",
+        "explicit_abstention": false,
+        "answerable": true,
+        "context_sufficient": true,
+        "missing_in_context": [],
+        "claims": [
+          {
+            "reviewed_correct": true,
+            "facts": [
+              "date",
+              "time"
+            ],
+            "quote_located": true,
+            "citation_supported": true
+          }
+        ],
+        "required": [
+          "date",
+          "time"
+        ],
+        "missing": [],
+        "supported": [
+          "date",
+          "time"
+        ],
+        "complete": true,
+        "fully_supported": true
+      }
+    },
+    "budget": {
+      "before": "answer_withheld",
+      "initial_pages": [
+        [
+          "gppb_pbd_2025_004",
+          9
+        ],
+        [
+          "gppb_sbb1_2025_004",
+          1
+        ],
+        [
+          "gppb_pbd_2025_004",
+          13
+        ]
+      ],
+      "result": {
+        "status": "draft",
+        "requires_review": true,
+        "method": "invitation_lookup",
+        "citations": [
+          {
+            "id": 1,
+            "source_id": "gppb_pbd_2025_004",
+            "page": 9,
+            "quote": "The Government Procurement Policy Board – Technical Support Office (GPPB -TSO), through the National Expenditure Program FY 2025 intends to apply the sum of Two Million Two Hundred Thirty-Two Thousand Pesos (Php2,232,000.00) being the ABC to payments under the contract for Outsourcing of Skilled W orkers with identification number BAC -GDS-2025-004-EPA.",
+            "document": "inputs/corpus/gppb_pbd_bac-gds-2025-004-epa.pdf#page=9"
+          },
+          {
+            "id": 2,
+            "source_id": "gppb_pbd_2025_004",
+            "page": 9,
+            "quote": "The Government Procurement Policy Board – Technical Support Office (GPPB -TSO), through the National Expenditure Program FY 2025 intends to apply the sum of Two Million Two Hundred Thirty-Two Thousand Pesos (Php2,232,000.00) being the ABC to payments under the contract for Outsourcing of Skilled W orkers with identification number BAC -GDS-2025-004-EPA.",
+            "document": "inputs/corpus/gppb_pbd_bac-gds-2025-004-epa.pdf#page=9"
+          }
+        ],
+        "answer": "The Approved Budget for the Contract is Two Million Two Hundred Thirty-Two Thousand Pesos (Php2,232,000.00). [1] The funding source is the National Expenditure Program FY 2025. [2]",
+        "initial_reason": "quote_mismatch"
+      },
+      "after": {
+        "outcome": "supported_answer",
+        "explicit_abstention": false,
+        "answerable": true,
+        "context_sufficient": true,
+        "missing_in_context": [],
+        "claims": [
+          {
+            "reviewed_correct": true,
+            "facts": [
+              "amount"
+            ],
+            "quote_located": true,
+            "citation_supported": true
+          },
+          {
+            "reviewed_correct": true,
+            "facts": [
+              "program",
+              "year"
+            ],
+            "quote_located": true,
+            "citation_supported": true
+          }
+        ],
+        "required": [
+          "amount",
+          "program",
+          "year"
+        ],
+        "missing": [],
+        "supported": [
+          "amount",
+          "program",
+          "year"
+        ],
+        "complete": true,
+        "fully_supported": true
+      }
+    },
+    "budget_short": {
+      "before": "retrieval_gap",
+      "initial_pages": [
+        [
+          "gppb_pbd_2025_004",
+          1
+        ],
+        [
+          "gppb_sbb2_2025_004",
+          1
+        ],
+        [
+          "gppb_sbb1_2025_004",
+          1
+        ]
+      ],
+      "result": {
+        "status": "draft",
+        "requires_review": true,
+        "method": "invitation_lookup",
+        "citations": [
+          {
+            "id": 1,
+            "source_id": "gppb_pbd_2025_004",
+            "page": 9,
+            "quote": "The Government Procurement Policy Board – Technical Support Office (GPPB -TSO), through the National Expenditure Program FY 2025 intends to apply the sum of Two Million Two Hundred Thirty-Two Thousand Pesos (Php2,232,000.00) being the ABC to payments under the contract for Outsourcing of Skilled W orkers with identification number BAC -GDS-2025-004-EPA.",
+            "document": "inputs/corpus/gppb_pbd_bac-gds-2025-004-epa.pdf#page=9"
+          }
+        ],
+        "answer": "The approved budget is Php2,232,000.00. [1]",
+        "initial_reason": "model_abstained"
+      },
+      "after": {
+        "outcome": "supported_answer",
+        "explicit_abstention": false,
+        "answerable": true,
+        "context_sufficient": true,
+        "missing_in_context": [],
+        "claims": [
+          {
+            "reviewed_correct": true,
+            "facts": [
+              "amount"
+            ],
+            "quote_located": true,
+            "citation_supported": true
+          }
+        ],
+        "required": [
+          "amount"
+        ],
+        "missing": [],
+        "supported": [
+          "amount"
+        ],
+        "complete": true,
+        "fully_supported": true
+      }
+    },
+    "award": {
+      "before": "correct_refusal",
+      "initial_pages": [
+        [
+          "gppb_pbd_2025_004",
+          1
+        ],
+        [
+          "gppb_sbb2_2025_004",
+          1
+        ],
+        [
+          "gppb_pbd_2025_004",
+          9
+        ]
+      ],
+      "result": {
+        "status": "insufficient_evidence",
+        "answer": null,
+        "citations": [],
+        "reason": "model_abstained"
+      },
+      "after": {
+        "outcome": "correct_refusal",
+        "explicit_abstention": true,
+        "answerable": false,
+        "context_sufficient": false,
+        "missing_in_context": [],
+        "claims": [],
+        "required": [],
+        "missing": [],
+        "supported": [],
+        "complete": false,
+        "fully_supported": false
+      }
+    }
+  },
+  "before": {
+    "claims": 2,
+    "reviewed_correct": 2,
+    "quotes_located": 2,
+    "claims_supported_by_citation": 2,
+    "answerable": 4,
+    "required_facts": 7,
+    "covered_facts": 3,
+    "supported_facts": 3,
+    "complete_answers": 2,
+    "fully_supported_answers": 2,
+    "explicit_abstentions": 2,
+    "abstentions_with_evidence": 0,
+    "answerable_withheld": 2,
+    "unanswerable": 1,
+    "correct_refusals": 1,
+    "context_limited_abstentions": 1
+  },
+  "after": {
+    "claims": 5,
+    "reviewed_correct": 5,
+    "quotes_located": 5,
+    "claims_supported_by_citation": 5,
+    "answerable": 4,
+    "required_facts": 7,
+    "covered_facts": 7,
+    "supported_facts": 7,
+    "complete_answers": 4,
+    "fully_supported_answers": 4,
+    "explicit_abstentions": 1,
+    "abstentions_with_evidence": 0,
+    "answerable_withheld": 0,
+    "unanswerable": 1,
+    "correct_refusals": 1,
+    "context_limited_abstentions": 0
+  }
+}
